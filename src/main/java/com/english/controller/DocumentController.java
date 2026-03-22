@@ -27,6 +27,8 @@ public class DocumentController {
     @Autowired
     private DocumentStorageService storageService;
 
+    private String ss  = "";
+
     /**
      * 上传文档并解析句子
      * POST /api/document/upload
