@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>英语学习平台 - 跟读模式</title>
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" th:href="@{/static/css/main.css}">
+    <link rel="stylesheet" th:href="@{/static/css/learn.css}">
+</head>
+<body class="learn-page">
+
+<!-- 顶部导航 -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-book-open mr-2"></i>英语学习平台
+        </a>
+        <div class="navbar-nav ml-auto d-flex align-items-center">
+            <span class="text-white-50 small mr-3" id="navDocName"></span>
+            <a class="nav-link" href="/"><i class="fas fa-upload mr-1"></i>重新上传</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 主学习区域 -->
+<div class="container-fluid learn-container">
+    <div class="row h-100">
+        <div class="col-12 col-lg-8 offset-lg-2">
+
+            <!-- 进度条区 -->
+            <div class="progress-section">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small">
+                        <i class="fas fa-list-ol mr-1"></i>
+                        第 <span id="currentIndexDisplay" class="font-weight-bold text-primary">1</span> 句
+                        / 共 <span id="totalSentences" class="font-weight-bold">0</span> 句
+                    </span>
+                    <span class="text-muted small" id="progressPercent">0%</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                    <div class="progress-bar bg-primary" id="learnProgress" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- 主卡片 -->
+            <div class="card learn-card shadow border-0">
+                <div class="card-body p-5">
+
+                    <!-- 状态指示器 -->
+                    <div class="status-indicator text-center mb-4" id="statusArea">
+                        <div class="status-badge status-ready" id="statusBadge">
+                            <i class="fas fa-circle-notch mr-1" id="statusIcon"></i>
+                            <span id="statusText">准备就绪</span>
+                        </div>
+                    </div>
+
+                    <!-- 句子显示区 -->
+                    <div class="sentence-display-area text-center mb-5" id="sentenceArea">
+                        <div id="loadingSpinner" class="py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">加载中...</span>
+                            </div>
+                            <p class="text-muted mt-3">正在加载文档...</p>
+                        </div>
+                        <div id="sentenceContent" class="d-none">
+                            <!-- 序号 -->
+                            <div class="sentence-number mb-3">
+                                <span class="badge badge-primary badge-pill px-3 py-2" id="sentenceNumber">1</span>
+                            </div>
+                            <!-- 句子文本 -->
+                            <div class="sentence-text" id="sentenceText"></div>
+                            <!-- 音波动画（朗读时显示） -->
+                            <div class="sound-wave mt-4 d-none" id="soundWave">
+                                <span></span><span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div id="noDocAlert" class="d-none">
+                            <div class="alert alert-warning" role="alert">
+                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                未找到文档，请先 <a href="/" class="alert-link">上传文档</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 控制按钮区 -->
+                    <div class="control-buttons text-center" id="controlArea" style="display:none!important;">
+                    </div>
+
+                    <div class="btn-control-group d-none" id="btnControlGroup">
+                        <div class="row no-gutters justify-content-center">
+
+                            <!-- 上一句 -->
+                            <div class="col-4 col-md-auto mx-1 mx-md-2 text-center">
+                                <button class="btn btn-control btn-outline-secondary w-100" id="btnPrev"
+                                        title="上一句 (←)" data-touch="true">
+                                    <i class="fas fa-step-backward"></i>
+                                    <span class="btn-label d-none d-md-inline">上一句</span>
+                                    <span class="d-md-none" style="font-size:0.7rem;">上一句</span>
+                                </button>
+                            </div>
+
+                            <!-- 录音按钮（已隐藏） -->
+                            <div class="col-auto mx-2" style="display: none;">
+                                <button class="btn btn-control btn-record btn-success" id="btnRecord"
+                                        title="录音 (Ctrl+R)">
+                                    <i class="fas fa-microphone" id="recordIcon"></i>
+                                    <span class="btn-label" id="recordLabel">录音</span>
+                                </button>
+                            </div>
+                            
+                            <!-- 播放录音按钮（已隐藏） -->
+                            <div class="col-auto mx-2" style="display: none;">
+                                <button class="btn btn-control btn-outline-success" id="btnPlayRecording"
+                                        title="播放录音 (Ctrl+P)" disabled>
+                                    <i class="fas fa-play" id="playRecordIcon"></i>
+                                    <span class="btn-label">播放录音</span>
+                                </button>
+                            </div>
+                            
+                            <!-- 下载录音按钮（已隐藏） -->
+                            <div class="col-auto mx-2" style="display: none;">
+                                <button class="btn btn-control btn-outline-secondary" id="btnDownloadRecording"
+                                        title="下载录音" disabled>
+                                    <i class="fas fa-download" id="downloadRecordIcon"></i>
+                                    <span class="btn-label">下载</span>
+                                </button>
+                            </div>
+
+                            <!-- 朗读 / 停止 / 重播（合并按钮） -->
+                            <div class="col-4 col-md-auto mx-1 mx-md-2 text-center">
+                                <button class="btn btn-control btn-speak btn-primary w-100" id="btnSpeak"
+                                        title="朗读/停止/重播 (Space/R)" data-touch="true">
+                                    <i class="fas fa-volume-up" id="speakIcon"></i>
+                                    <span class="btn-label d-none d-md-inline" id="speakLabel">朗读</span>
+                                    <span class="d-md-none" style="font-size:0.7rem;">朗读</span>
+                                </button>
+                            </div>
+
+                            <!-- 下一句 -->
+                            <div class="col-4 col-md-auto mx-1 mx-md-2 text-center">
+                                <button class="btn btn-control btn-outline-primary w-100" id="btnNext"
+                                        title="下一句 (→)" data-touch="true">
+                                    <i class="fas fa-step-forward"></i>
+                                    <span class="btn-label d-none d-md-inline">下一句</span>
+                                    <span class="d-md-none" style="font-size:0.7rem;">下一句</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- 语速控制 -->
+                        <div class="speed-control mt-4 text-center">
+                            <label class="text-muted small mr-2">
+                                <i class="fas fa-tachometer-alt mr-1"></i>语速
+                            </label>
+                            <div class="speed-buttons d-inline-flex">
+                                <button class="btn btn-sm btn-speed" data-speed="0.7" title="慢速">慢</button>
+                                <button class="btn btn-sm btn-speed active" data-speed="1.0" title="正常">正常</button>
+                                <button class="btn btn-sm btn-speed" data-speed="1.2" title="较快">较快</button>
+                                <button class="btn btn-sm btn-speed" data-speed="1.4" title="快速">快</button>
+                            </div>
+                        </div>
+
+                        <!-- 自动播放 -->
+                        <div class="auto-play-control mt-3 text-center">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="autoPlaySwitch">
+                                <label class="custom-control-label text-muted small" for="autoPlaySwitch">
+                                    朗读结束后自动跳转下一句
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 句子列表面板（可折叠） -->
+            <div class="mt-4 mb-5">
+                <button class="btn btn-sm btn-outline-secondary btn-block" type="button"
+                        data-toggle="collapse" data-target="#sentenceList"
+                        aria-expanded="false" aria-controls="sentenceList">
+                    <i class="fas fa-list mr-2"></i>查看全部句子列表
+                    <i class="fas fa-chevron-down ml-2" id="listToggleIcon"></i>
+                </button>
+                <div class="collapse" id="sentenceList">
+                    <div class="card card-body border-top-0 rounded-top-0" id="sentenceListBody">
+                        <div class="text-center text-muted py-3">
+                            <div class="spinner-border spinner-border-sm" role="status"></div>
+                            <span class="ml-2">加载中...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- 浏览器不支持 Web Speech API 提示 -->
+<div class="modal fade" id="noSpeechModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="fas fa-exclamation-triangle text-warning mr-2"></i>浏览器提示</h5>
+            </div>
+            <div class="modal-body">
+                <p>您的浏览器不完全支持 <strong>Web Speech API</strong>（语音朗读功能）。</p>
+                <p class="text-muted">建议使用 <strong>Google Chrome</strong> 或 <strong>Microsoft Edge</strong> 以获得最佳朗读体验。</p>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">我知道了</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 存储 docId 供 JS 使用 -->
+<div id="appData" th:data-docid="${docId}" style="display:none;"></div>
+
+<!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- 学习模式 JS -->
+<script th:src="@{/static/js/learn.js}"></script>
+
+</body>
+</html>

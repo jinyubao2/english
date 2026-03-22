@@ -1,0 +1,244 @@
+/* ============================================
+   英语学习平台 - 全局样式
+   ============================================ */
+
+:root {
+    --primary: #4A90D9;
+    --primary-dark: #357ABD;
+    --success: #28a745;
+    --info: #17a2b8;
+    --bg-light: #F8FAFC;
+    --border-color: #E2E8F0;
+    --text-muted: #718096;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #2D3748;
+}
+
+/* 导航栏 */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   上传页样式
+   ============================================ */
+.hero-icon {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.upload-card {
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow) !important;
+}
+
+/* 上传区域 */
+.upload-zone {
+    border: 2.5px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: #FAFBFC;
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--primary);
+    background: #EBF4FF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 217, 0.15);
+}
+
+.upload-zone.file-selected {
+    border-color: var(--success);
+    background: #F0FFF4;
+}
+
+.upload-zone-selected {
+    pointer-events: none;
+}
+
+/* 格式徽章 */
+.format-badges .badge {
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 8px !important;
+    color: #555;
+}
+
+/* 步骤说明 */
+.step-icon .badge-pill {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+/* 文档列表 */
+.doc-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    background: #F8FAFC;
+    border: 1px solid var(--border-color);
+    transition: background 0.2s;
+}
+
+.doc-list-item:hover {
+    background: #EBF4FF;
+}
+
+.doc-list-item .doc-name {
+    font-weight: 600;
+    color: #2D3748;
+    font-size: 0.9rem;
+}
+
+.doc-list-item .doc-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   通用工具类
+   ============================================ */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.card {
+    border-radius: var(--radius) !important;
+}
+
+/* ============================================
+   移动端响应式优化
+   ============================================ */
+
+/* 移动端字体调整 */
+@media (max-width: 576px) {
+    h1.display-5 {
+        font-size: 1.8rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+    }
+    
+    .upload-zone {
+        padding: 1.5rem 1rem;
+        min-height: 140px;
+        /* 增强触摸区域 */
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    
+    .upload-zone:active {
+        background-color: #E6F7FF;
+        border-color: var(--primary);
+        transform: scale(0.99);
+        transition: transform 0.1s ease;
+    }
+    
+    .upload-card .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .btn-lg {
+        padding: 0.6rem 1.5rem;
+        font-size: 1rem;
+        min-height: 44px; /* 最小触摸目标尺寸 */
+    }
+    
+    .format-badges .badge {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.6rem;
+        margin-right: 0.25rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    /* 上传区域文本触摸优化 */
+    .upload-zone-content p {
+        pointer-events: auto;
+        margin: 8px 0;
+    }
+}
+
+/* 平板设备优化 */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .mt-5 {
+        margin-top: 2rem !important;
+    }
+    
+    .hero-icon .fa-4x {
+        font-size: 3rem;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+    }
+    
+    .upload-zone:hover {
+        transform: none;
+        border-color: var(--border-color);
+    }
+    
+    .upload-zone.file-selected {
+        transform: none;
+    }
+}
+
+/* 防止iOS缩放 */
+input, textarea, select {
+    font-size: 16px;
+}

@@ -1,0 +1,588 @@
+/* ============================================
+   英语学习平台 - 学习模式专属样式
+   ============================================ */
+
+/* 学习页面全屏布局 */
+.learn-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F8FAFC 0%, #EBF4FF 100%);
+}
+
+.learn-container {
+    padding: 2rem 1rem 0;
+}
+
+/* 进度区 */
+.progress-section {
+    margin-bottom: 1.5rem;
+}
+
+.progress {
+    border-radius: 10px;
+    background: #E2E8F0;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* 主学习卡片 */
+.learn-card {
+    border-radius: 20px !important;
+    box-shadow: 0 8px 40px rgba(74, 144, 217, 0.12) !important;
+    min-height: 460px;
+    background: white;
+}
+
+/* ============================================
+   状态指示器
+   ============================================ */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+}
+
+.status-ready {
+    background: #EDF2F7;
+    color: #718096;
+}
+
+.status-speaking {
+    background: linear-gradient(90deg, #4A90D9, #5BA4E8);
+    color: white;
+    animation: glow 1.5s ease-in-out infinite;
+}
+
+.status-paused {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.status-done {
+    background: #D4EDDA;
+    color: #155724;
+}
+
+.status-recording {
+    background: linear-gradient(90deg, #38A169, #48BB78);
+    color: white;
+    animation: recording-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(74, 144, 217, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(74, 144, 217, 0.8); }
+}
+
+@keyframes recording-glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(56, 161, 105, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(56, 161, 105, 0.8); }
+}
+
+/* ============================================
+   句子显示区
+   ============================================ */
+.sentence-display-area {
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.sentence-number {
+    font-size: 0.9rem;
+}
+
+.sentence-number .badge {
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+/* 句子文本 */
+.sentence-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1A202C;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0 1rem;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-family: "Georgia", "Times New Roman", serif;
+    letter-spacing: 0.01em;
+}
+
+.sentence-text.speaking {
+    color: #2B6CB0;
+}
+
+.sentence-text.fade-out {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+.sentence-text.fade-in {
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   音波动画
+   ============================================ */
+.sound-wave {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 40px;
+    gap: 4px;
+}
+
+.sound-wave span {
+    display: inline-block;
+    width: 5px;
+    background: linear-gradient(to top, #4A90D9, #74B3F0);
+    border-radius: 3px;
+    animation: wave 1.2s ease-in-out infinite;
+}
+
+.sound-wave span:nth-child(1)  { animation-delay: 0s;    height: 20px; }
+.sound-wave span:nth-child(2)  { animation-delay: 0.1s;  height: 28px; }
+.sound-wave span:nth-child(3)  { animation-delay: 0.2s;  height: 36px; }
+.sound-wave span:nth-child(4)  { animation-delay: 0.3s;  height: 32px; }
+.sound-wave span:nth-child(5)  { animation-delay: 0.15s; height: 40px; }
+.sound-wave span:nth-child(6)  { animation-delay: 0.25s; height: 36px; }
+.sound-wave span:nth-child(7)  { animation-delay: 0.35s; height: 28px; }
+.sound-wave span:nth-child(8)  { animation-delay: 0.1s;  height: 32px; }
+.sound-wave span:nth-child(9)  { animation-delay: 0.2s;  height: 24px; }
+.sound-wave span:nth-child(10) { animation-delay: 0.05s; height: 18px; }
+
+@keyframes wave {
+    0%, 100% { transform: scaleY(0.4); opacity: 0.7; }
+    50%       { transform: scaleY(1.0); opacity: 1.0; }
+}
+
+/* ============================================
+   控制按钮区
+   ============================================ */
+.btn-control-group {
+    margin-top: 1rem;
+}
+
+.btn-control {
+    width: 90px;
+    height: 90px;
+    border-radius: 50% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+    border-width: 2px !important;
+}
+
+.btn-control i {
+    font-size: 1.5rem;
+}
+
+.btn-control .btn-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.btn-speak {
+    width: 108px !important;
+    height: 108px !important;
+    font-size: 0.8rem;
+    box-shadow: 0 6px 20px rgba(74, 144, 217, 0.35);
+    transform: scale(1);
+}
+
+.btn-speak:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 28px rgba(74, 144, 217, 0.45);
+}
+
+.btn-speak.speaking {
+    background: #e53e3e !important;
+    border-color: #e53e3e !important;
+    box-shadow: 0 6px 20px rgba(229, 62, 62, 0.35);
+}
+
+.btn-record.recording {
+    background: #e53e3e !important;
+    border-color: #e53e3e !important;
+    box-shadow: 0 6px 20px rgba(229, 62, 62, 0.35);
+    animation: recording-pulse 1.5s ease-in-out infinite;
+}
+
+.btn-control:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes recording-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 6px 20px rgba(229, 62, 62, 0.35);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 8px 28px rgba(229, 62, 62, 0.55);
+    }
+}
+
+.btn-control:disabled {
+    opacity: 0.6;
+    transform: none;
+    cursor: not-allowed;
+}
+
+/* 朗读按钮禁用时的特殊样式 */
+.btn-speak:disabled {
+    position: relative;
+    background-color: #718096 !important;
+    border-color: #718096 !important;
+    color: white !important;
+}
+
+.btn-speak:disabled::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: loading-spin 0.8s linear infinite;
+    z-index: 1;
+}
+
+@keyframes loading-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   语速控制
+   ============================================ */
+.speed-control {
+    border-top: 1px solid #EDF2F7;
+    padding-top: 1rem;
+}
+
+.btn-speed {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px !important;
+    border: 1.5px solid #CBD5E0 !important;
+    background: white;
+    color: #718096;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 0 2px;
+    transition: all 0.2s;
+}
+
+.btn-speed:hover,
+.btn-speed.active {
+    background: #4A90D9 !important;
+    border-color: #4A90D9 !important;
+    color: white !important;
+}
+
+/* ============================================
+   句子列表
+   ============================================ */
+#sentenceList .card-body {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.sentence-list-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 0.3rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    color: #4A5568;
+}
+
+.sentence-list-item:hover {
+    background: #EBF4FF;
+    border-color: #BEE3F8;
+}
+
+.sentence-list-item.active {
+    background: #EBF4FF;
+    border-color: #4A90D9;
+    color: #2B6CB0;
+    font-weight: 600;
+}
+
+.sentence-list-item .s-num {
+    min-width: 28px;
+    height: 24px;
+    background: #E2E8F0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #718096;
+    margin-right: 0.75rem;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+.sentence-list-item.active .s-num {
+    background: #4A90D9;
+    color: white;
+}
+
+/* ============================================
+   键盘提示
+   ============================================ */
+.keyboard-hints {
+    font-size: 0.75rem;
+    color: #A0AEC0;
+    margin-top: 0.5rem;
+}
+
+.kbd-hint {
+    display: inline-block;
+    background: #EDF2F7;
+    border: 1px solid #CBD5E0;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: monospace;
+    font-size: 0.72rem;
+    color: #4A5568;
+}
+
+/* ============================================
+   响应式适配
+   ============================================ */
+
+/* 移动端小屏幕优化 */
+@media (max-width: 576px) {
+    .learn-container {
+        padding: 1rem 0.5rem 0;
+    }
+    
+    .learn-card .card-body {
+        padding: 1.5rem 1rem !important;
+    }
+
+    .sentence-text {
+        font-size: 1.2rem;
+        padding: 0 0.5rem;
+        line-height: 1.4;
+    }
+    
+    .sentence-display-area {
+        min-height: 120px;
+        margin-bottom: 1rem;
+    }
+
+    /* 按钮优化 - 触摸友好 */
+    .btn-control {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        min-height: 65px;
+    }
+
+    .btn-speak {
+        width: 80px !important;
+        height: 80px !important;
+        min-width: 80px;
+        min-height: 80px;
+    }
+
+    .btn-control i {
+        font-size: 1.1rem;
+    }
+    
+    .btn-control .btn-label {
+        font-size: 0.65rem;
+    }
+    
+    /* 按钮间距调整 */
+    .btn-control-group .row .col-auto.mx-2 {
+        margin-left: 0.25rem !important;
+        margin-right: 0.25rem !important;
+    }
+    
+    /* 进度信息优化 */
+    .progress-section .text-muted.small {
+        font-size: 0.75rem;
+    }
+    
+    /* 控制面板优化 */
+    .speed-control {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+    }
+    
+    .btn-speed {
+        padding: 0.2rem 0.6rem;
+        font-size: 0.7rem;
+        margin: 0 1px;
+    }
+    
+    .auto-play-control .custom-control-label {
+        font-size: 0.75rem;
+    }
+    
+    /* 句子列表优化 */
+    #sentenceList .card-body {
+        max-height: 300px;
+    }
+    
+    .sentence-list-item {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    .sentence-list-item .s-num {
+        min-width: 24px;
+        height: 20px;
+        font-size: 0.65rem;
+        margin-right: 0.5rem;
+    }
+}
+
+/* 中等屏幕优化（平板） */
+@media (min-width: 577px) and (max-width: 768px) {
+    .learn-container {
+        padding: 1.5rem 1rem 0;
+    }
+    
+    .learn-card .card-body {
+        padding: 2.5rem 2rem !important;
+    }
+    
+    .sentence-text {
+        font-size: 1.5rem;
+    }
+    
+    .btn-control {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .btn-speak {
+        width: 96px !important;
+        height: 96px !important;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    /* 增大触摸目标 */
+    button, .btn, .form-control {
+        min-height: 44px;
+    }
+    
+    .btn-control {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* 触摸设备的悬停效果优化 */
+    .btn-control:hover {
+        transform: none;
+    }
+    
+    .btn-speak:hover {
+        transform: none;
+    }
+    
+    /* 防止双击缩放 */
+    .btn-control:active {
+        opacity: 0.8;
+    }
+}
+
+/* 横屏模式优化 */
+@media (orientation: landscape) and (max-width: 900px) {
+    .learn-card {
+        min-height: 300px;
+    }
+    
+    .sentence-text {
+        font-size: 1.2rem;
+    }
+    
+    .btn-control-group .row {
+        margin-top: 0.5rem;
+    }
+    
+    .sentence-display-area {
+        min-height: 90px;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* 防止iOS表单元素缩放 */
+input, textarea, select, button {
+    font-size: 16px !important;
+}
+
+/* 优化字体在移动端的显示 */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* 触摸设备专用优化 */
+body.touch-device {
+    /* 提高触摸设备上文字可读性 */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+body.touch-device .btn-control {
+    /* 触摸设备上按钮优化 */
+    user-select: none;
+}
+
+body.touch-device .btn-control:active {
+    /* 触摸反馈 */
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+/* 防止iOS上长按出现菜单 */
+body.touch-device button,
+body.touch-device .btn {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* 优化触摸滚动 */
+body.touch-device #sentenceList .card-body {
+    -webkit-overflow-scrolling: touch;
+}

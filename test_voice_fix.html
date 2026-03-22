@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音转换修复测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-word {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #333;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .success {
+            color: #28a745;
+        }
+        .error {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <h1>语音转换修复测试</h1>
+    <p>测试简单单词语音转换是否准确，特别是"Hello!"是否有异常声音。</p>
+    
+    <div class="test-section">
+        <h2>测试单词列表</h2>
+        <div id="testWords">
+            <div class="test-word">Hello!</div>
+            <div class="test-word">Hello</div>
+            <div class="test-word">Hi</div>
+            <div class="test-word">Yes</div>
+            <div class="test-word">No</div>
+            <div class="test-word">OK</div>
+        </div>
+        
+        <button class="btn" onclick="testSingleWord('Hello!')">测试 Hello!</button>
+        <button class="btn" onclick="testAllWords()">测试所有单词</button>
+        <button class="btn" onclick="getVoicesInfo()">检查语音引擎</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>测试结果</h2>
+        <div id="testResults" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>语音引擎信息</h2>
+        <div id="voiceInfo" class="result"></div>
+    </div>
+    
+    <script>
+        // 检查Web Speech API支持
+        const speechSupported = 'speechSynthesis' in window;
+        
+        function logResult(message, isError = false) {
+            const resultsDiv = document.getElementById('testResults');
+            const resultLine = document.createElement('div');
+            resultLine.className = isError ? 'error' : 'success';
+            resultLine.textContent = new Date().toLocaleTimeString() + ' - ' + message;
+            resultsDiv.appendChild(resultLine);
+            resultsDiv.scrollTop = resultsDiv.scrollHeight;
+        }
+        
+        function testSingleWord(word) {
+            if (!speechSupported) {
+                logResult('您的浏览器不支持Web Speech API', true);
+                return;
+            }
+            
+            logResult(`开始测试: "${word}"`);
+            
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'en-US';
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+            
+            // 选择简单的语音
+            const voices = window.speechSynthesis.getVoices();
+            let selectedVoice = null;
+            
+            for (const voice of voices) {
+                if (voice.lang === 'en-US') {
+                    selectedVoice = voice;
+                    break;
+                }
+            }
+            
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            }
+            
+            utterance.onstart = function() {
+                logResult(`开始朗读: "${word}"`);
+            };
+            
+            utterance.onend = function() {
+                logResult(`完成朗读: "${word}"`);
+            };
+            
+            utterance.onerror = function(event) {
+                logResult(`朗读错误: "${word}" - ${event.error}`, true);
+            };
+            
+            // 取消当前所有语音
+            window.speechSynthesis.cancel();
+            
+            // 延迟一小段时间后开始
+            setTimeout(() => {
+                window.speechSynthesis.speak(utterance);
+            }, 100);
+        }
+        
+        function testAllWords() {
+            const words = ['Hello!', 'Hello', 'Hi', 'Yes', 'No', 'OK'];
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML = '';
+            
+            logResult('开始批量测试所有单词...');
+            
+            words.forEach((word, index) => {
+                setTimeout(() => {
+                    testSingleWord(word);
+                }, index * 1500); // 每个单词间隔1.5秒
+            });
+        }
+        
+        function getVoicesInfo() {
+            if (!speechSupported) {
+                document.getElementById('voiceInfo').textContent = 'Web Speech API 不支持';
+                return;
+            }
+            
+            const voices = window.speechSynthesis.getVoices();
+            const voiceInfoDiv = document.getElementById('voiceInfo');
+            
+            if (voices.length === 0) {
+                voiceInfoDiv.textContent = '没有找到语音引擎，可能需要用户交互后重试';
+                return;
+            }
+            
+            let info = `找到 ${voices.length} 个语音引擎:\n\n`;
+            
+            voices.forEach((voice, index) => {
+                info += `${index + 1}. ${voice.name} (${voice.lang})`;
+                if (voice.default) info += ' [默认]';
+                if (voice.localService) info += ' [本地]';
+                info += '\n';
+            });
+            
+            // 推荐的语音
+            const recommended = voices.find(v => v.lang === 'en-US' && 
+                !v.name.toLowerCase().includes('premium') &&
+                !v.name.toLowerCase().includes('enhanced') &&
+                !v.name.toLowerCase().includes('natural'));
+                
+            if (recommended) {
+                info += `\n推荐语音: ${recommended.name} (${recommended.lang})`;
+            } else {
+                info += '\n未找到推荐的语音，将使用系统默认';
+            }
+            
+            voiceInfoDiv.textContent = info;
+        }
+        
+        // 页面加载时初始化
+        window.addEventListener('load', function() {
+            logResult('页面加载完成');
+            getVoicesInfo();
+            
+            // 添加语音引擎加载监听
+            if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged) {
+                window.speechSynthesis.onvoiceschanged = getVoicesInfo;
+            }
+        });
+    </script>
+</body>
+</html>

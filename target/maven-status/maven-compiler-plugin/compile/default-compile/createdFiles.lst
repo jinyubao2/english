@@ -1,0 +1,11 @@
+com\english\entity\RecordingScore.class
+com\english\entity\ApiResponse.class
+com\english\service\DocumentParseService.class
+com\english\controller\TtsController.class
+com\english\config\WebConfig.class
+com\english\service\DocumentStorageService.class
+com\english\entity\Document.class
+com\english\controller\PageController.class
+com\english\service\TtsService.class
+com\english\controller\DocumentController.class
+com\english\EnglishLearningApplication.class
